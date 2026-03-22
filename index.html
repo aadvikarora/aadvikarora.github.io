@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aadvik Arora — Résumé</title>
+
+  <!--
+  ╔══════════════════════════════════════════════════════╗
+  ║         GOOGLE FONTS — Typography Choice             ║
+  ║  Playfair Display : elegant serif for headings       ║
+  ║  Lato             : clean sans-serif for body text   ║
+  ╚══════════════════════════════════════════════════════╝
+  -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <style>
+
+    /* ============================================================
+       1. CSS CUSTOM PROPERTIES (Variables)
+          Defined on :root so every element can inherit them.
+          Change a value here → updates the whole site instantly.
+       ============================================================ */
+    :root {
+      --color-bg:        #0d1117;   /* deep navy background          */
+      --color-surface:   #161b22;   /* slightly lighter card surface */
+      --color-border:    #30363d;   /* subtle border lines           */
+      --color-accent:    #58a6ff;   /* electric blue highlight       */
+      --color-accent2:   #3fb950;   /* green for tags / badges       */
+      --color-text:      #e6edf3;   /* primary text (near-white)     */
+      --color-muted:     #8b949e;   /* secondary / caption text      */
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'Lato', Helvetica, sans-serif;
+
+      --radius:   8px;
+      --radius-lg: 16px;
+
+      --space-xs:  0.4rem;
+      --space-sm:  0.8rem;
+      --space-md:  1.6rem;
+      --space-lg:  3.2rem;
+      --space-xl:  6rem;
+
+      --transition: 0.25s ease;
+    }
+
+
+    /* ============================================================
+       2. RESET & BASE — element selectors
+          Targeting raw HTML tags (body, *, h1–h3, a, ul, li…)
+       ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;   /* padding doesn't expand width   */
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;  /* smooth anchor scrolling        */
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);  /* element selector: all headings */
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    a {
+      color: var(--color-accent);       /* element selector: all links    */
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    a:hover {
+      color: #fff;                      /* pseudo-class selector          */
+    }
+
+    ul {
+      list-style: none;
+    }
+
+
+    /* ============================================================
+       3. NAVIGATION BAR — position: fixed + flexbox layout
+          Uses: ID selector (#navbar), display:flex, position:fixed
+       ============================================================ */
+    #navbar {                           /* ID selector */
+      position: fixed;                  /* sticks to top on scroll        */
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;                     /* sits above all other content   */
+
+      display: flex;                    /* flexbox: side-by-side children */
+      align-items: center;
+      justify-content: space-between;
+
+      padding: var(--space-sm) var(--space-lg);
+      background-color: rgba(13, 17, 23, 0.85);
+      backdrop-filter: blur(10px);      /* frosted-glass effect           */
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    /* Class selector: logo text inside nav */
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-style: italic;
+      color: var(--color-text);
+      letter-spacing: 0.02em;
+    }
+
+    /* Class selector: nav link list */
+    .nav-links {
+      display: flex;                    /* links sit in a row             */
+      gap: var(--space-md);
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+      transition: color var(--transition), border-color var(--transition);
+    }
+
+    /* Pseudo-class: hover state on nav links */
+    .nav-links a:hover {
+      color: var(--color-accent);
+      border-bottom-color: var(--color-accent);
+    }
+
+
+    /* ============================================================
+       4. PAGE WRAPPER — max-width centering
+          Uses: class selector (.container), margin: auto
+       ============================================================ */
+    .container {
+      max-width: 960px;
+      margin-left: auto;     /* auto left + right margin = centered */
+      margin-right: auto;
+      padding-left: var(--space-md);
+      padding-right: var(--space-md);
+    }
+
+
+    /* ============================================================
+       5. HERO SECTION — position: relative + text alignment
+          Uses: class selectors, text-align, padding, font-size
+       ============================================================ */
+    #hero {
+      position: relative;             /* establishes stacking context   */
+      min-height: 100vh;              /* full viewport height           */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem var(--space-lg) var(--space-xl);
+      overflow: hidden;
+    }
+
+    /* Decorative circle — position: absolute, takes it out of flow */
+    #hero::before {
+      content: '';
+      position: absolute;             /* positioned relative to #hero   */
+      top: -120px;
+      right: -120px;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(88,166,255,0.08) 0%, transparent 70%);
+      pointer-events: none;           /* doesn't block clicks           */
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: var(--space-sm);
+      opacity: 0;
+      animation: fadeUp 0.8s 0.1s forwards;
+    }
+
+    .hero-name {
+      font-size: clamp(3rem, 8vw, 6.5rem);  /* fluid font size          */
+      color: var(--color-text);
+      margin-bottom: var(--space-sm);
+      opacity: 0;
+      animation: fadeUp 0.9s 0.25s forwards;
+    }
+
+    /* Descendant selector: italic span inside .hero-name */
+    .hero-name span {
+      font-style: italic;
+      color: var(--color-accent);
+    }
+
+    .hero-tagline {
+      max-width: 520px;
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--color-muted);
+      margin-bottom: var(--space-md);
+      opacity: 0;
+      animation: fadeUp 0.9s 0.4s forwards;
+    }
+
+    /* Class selector: row of contact links */
+    .hero-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      opacity: 0;
+      animation: fadeUp 0.9s 0.55s forwards;
+    }
+
+    .hero-contacts a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--color-muted);
+      border: 1px solid var(--color-border);
+      border-radius: 99px;             /* pill shape                    */
+      padding: 0.4rem 1rem;
+      transition: border-color var(--transition), color var(--transition);
+    }
+
+    .hero-contacts a:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+
+    /* ============================================================
+       6. SECTION STRUCTURE — padding, border, typography
+       ============================================================ */
+    .section {
+      padding: var(--space-xl) 0;
+      border-top: 1px solid var(--color-border);
+    }
+
+    /* Class selector: small label above every section title */
+    .section-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: var(--space-sm);
+    }
+
+    .section-title {
+      font-size: 2rem;
+      color: var(--color-text);
+      margin-bottom: var(--space-lg);
+    }
+
+
+    /* ============================================================
+       7. EXPERIENCE CARDS — display:grid, class selectors
+          Each .exp-card shows role on the left, details on right
+       ============================================================ */
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .exp-card {
+      display: grid;
+      grid-template-columns: 180px 1fr;  /* fixed left, fluid right     */
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .exp-card:hover {
+      border-color: var(--color-accent);
+      transform: translateY(-3px);       /* subtle lift on hover         */
+    }
+
+    .exp-meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding-top: 4px;
+    }
+
+    .exp-date {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+    }
+
+    .exp-org {
+      font-size: 0.85rem;
+      color: var(--color-accent2);
+      font-weight: 700;
+    }
+
+    .exp-role {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--color-text);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Class selector: bullet list within a card */
+    .exp-bullets li {
+      position: relative;
+      padding-left: 1.2rem;
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--color-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    /* Pseudo-element: custom bullet */
+    .exp-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--color-accent);
+      font-size: 0.7rem;
+      top: 5px;
+    }
+
+
+    /* ============================================================
+       8. EDUCATION CARDS — CSS Grid, auto-fill columns
+       ============================================================ */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: var(--space-md);
+    }
+
+    .edu-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-md);
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .edu-card:hover {
+      border-color: var(--color-accent2);
+      transform: translateY(-4px);
+    }
+
+    .edu-year {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: var(--space-xs);
+    }
+
+    .edu-degree {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      color: var(--color-text);
+      margin-bottom: 4px;
+      line-height: 1.4;
+    }
+
+    .edu-inst {
+      font-size: 0.82rem;
+      color: var(--color-muted);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Class selector: badge / pill */
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background-color: rgba(63, 185, 80, 0.15);
+      color: var(--color-accent2);
+      border: 1px solid rgba(63, 185, 80, 0.3);
+    }
+
+
+    /* ============================================================
+       9. SKILLS — flexbox wrapping, class + element selectors
+       ============================================================ */
+    .skills-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-lg);
+    }
+
+    .skill-group h3 {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: var(--space-md);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;           /* tags wrap to next line when full  */
+      gap: var(--space-xs);
+    }
+
+    /* Class selector: individual skill tag */
+    .skill-tag {
+      font-size: 0.8rem;
+      font-weight: 400;
+      padding: 0.4rem 1rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      color: var(--color-text);
+      background-color: var(--color-surface);
+      transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+      cursor: default;
+    }
+
+    .skill-tag:hover {
+      background-color: rgba(88, 166, 255, 0.1);
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+
+    /* ============================================================
+       10. LEADERSHIP LIST — numbered layout, inline-flex
+       ============================================================ */
+    .leadership-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .leadership-item {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      border-bottom: 1px solid var(--color-border);
+      transition: padding-left var(--transition);
+    }
+
+    .leadership-item:hover {
+      padding-left: var(--space-sm);   /* slides right on hover         */
+    }
+
+    /* Class selector: the large counter number */
+    .item-num {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--color-border);
+      min-width: 2.5rem;
+      flex-shrink: 0;
+    }
+
+    .item-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: var(--color-text);
+      min-width: 240px;
+      flex-shrink: 0;
+    }
+
+    .item-desc {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--color-muted);
+    }
+
+
+    /* ============================================================
+       11. CONTACT SECTION — centered layout, text-align
+       ============================================================ */
+    #contact {
+      text-align: center;              /* centers all inline content     */
+      padding: var(--space-xl) 0;
+      border-top: 1px solid var(--color-border);
+    }
+
+    #contact .section-label {
+      display: block;
+      margin-bottom: var(--space-sm);
+    }
+
+    .contact-heading {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: var(--color-text);
+      margin-bottom: var(--space-sm);
+    }
+
+    .contact-sub {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--color-muted);
+      margin-bottom: var(--space-lg);
+    }
+
+    .contact-buttons {
+      display: inline-flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Two button styles: .btn-primary and .btn-secondary */
+    .btn-primary {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      background-color: var(--color-accent);
+      color: #0d1117;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      transition: background-color var(--transition), transform var(--transition);
+    }
+
+    .btn-primary:hover {
+      background-color: #79b8ff;
+      color: #0d1117;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      background-color: transparent;
+      color: var(--color-text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      transition: border-color var(--transition), color var(--transition), transform var(--transition);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+      transform: translateY(-2px);
+    }
+
+
+    /* ============================================================
+       12. FOOTER — text alignment, font-size, spacing
+       ============================================================ */
+    footer {
+      text-align: center;
+      padding: var(--space-md);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--color-border);
+      border-top: 1px solid var(--color-border);
+    }
+
+
+    /* ============================================================
+       13. ANIMATIONS — @keyframes + animation shorthand
+       ============================================================ */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Scroll-reveal base state */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+
+    /* ============================================================
+       14. RESPONSIVE DESIGN — @media queries
+       ============================================================ */
+    @media (max-width: 700px) {
+      .exp-card        { grid-template-columns: 1fr; }
+      .skills-wrapper  { grid-template-columns: 1fr; }
+      .leadership-item { flex-direction: column; gap: 0.2rem; }
+      .item-title      { min-width: unset; }
+      #navbar          { padding: var(--space-sm) var(--space-md); }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links { display: none; }    /* hide nav links on tiny screens  */
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVIGATION BAR (position: fixed, display: flex) ── -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">Aadvik Arora</a>
+    <ul class="nav-links">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section id="hero">
+    <div class="container">
+      <p class="hero-eyebrow">BBA · Digital Business &amp; Entrepreneurship</p>
+      <h1 class="hero-name">Aadvik <span>Arora</span></h1>
+      <p class="hero-tagline">
+        Business student at Christ University &amp; IIM Bangalore —
+        passionate about strategy, data, and human-centered impact.
+      </p>
+      <div class="hero-contacts">
+        <a href="tel:+917527872824">📞 +91 75278 72824</a>
+        <a href="mailto:mailaadvik04@gmail.com">✉️ mailaadvik04@gmail.com</a>
+        <a href="#">📍 Bangalore, India</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── EXPERIENCE ── -->
+  <section id="experience" class="section">
+    <div class="container">
+      <p class="section-label reveal">Experience</p>
+      <h2 class="section-title reveal">Where I've Worked</h2>
+      <div class="exp-list">
+
+        <div class="exp-card reveal">
+          <div class="exp-meta">
+            <span class="exp-date">Jan – Mar 2026</span>
+            <span class="exp-org">Taral</span>
+          </div>
+          <div>
+            <h3 class="exp-role">Marketing Intern</h3>
+            <ul class="exp-bullets">
+              <li>Analyzed audience insights and engagement metrics to refine social media strategies, boosting click-through rates by 25%.</li>
+              <li>Conducted competitive analysis of 10+ online dance learning platforms to sharpen content and positioning strategies.</li>
+              <li>Edited and produced 5+ podcast episodes for digital distribution and promotion.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-card reveal">
+          <div class="exp-meta">
+            <span class="exp-date">Dec 2025</span>
+            <span class="exp-org">Access Life Assistance Foundation</span>
+          </div>
+          <div>
+            <h3 class="exp-role">Volunteer</h3>
+            <ul class="exp-bullets">
+              <li>Conducted educational and recreational sessions for 50+ children undergoing cancer treatment.</li>
+              <li>Designed three new games tailored to pediatric patients' needs, increasing participation in activities by 20%.</li>
+              <li>Contributed to community-driven care initiatives across the foundation.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── EDUCATION ── -->
+  <section id="education" class="section">
+    <div class="container">
+      <p class="section-label reveal">Education</p>
+      <h2 class="section-title reveal">Academic Background</h2>
+      <div class="edu-grid">
+
+        <div class="edu-card reveal">
+          <div class="edu-year">2025 – 2028</div>
+          <div class="edu-degree">BBA — Digital Business &amp; Entrepreneurship</div>
+          <div class="edu-inst">IIM Bangalore</div>
+          <span class="badge">Ongoing</span>
+        </div>
+
+        <div class="edu-card reveal">
+          <div class="edu-year">2025 – 2028</div>
+          <div class="edu-degree">Bachelors of Business Administration</div>
+          <div class="edu-inst">Christ University</div>
+          <span class="badge">3.75 GPA</span>
+        </div>
+
+        <div class="edu-card reveal">
+          <div class="edu-year">Passed 2025</div>
+          <div class="edu-degree">CBSE — Commerce (Class XII)</div>
+          <div class="edu-inst">Gurukul Global School</div>
+          <span class="badge">92.6%</span>
+        </div>
+
+        <div class="edu-card reveal">
+          <div class="edu-year">Passed 2023</div>
+          <div class="edu-degree">CBSE (Class X)</div>
+          <div class="edu-inst">Gurukul Global School</div>
+          <span class="badge">96.6%</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SKILLS ── -->
+  <section id="skills" class="section">
+    <div class="container">
+      <p class="section-label reveal">Skills</p>
+      <h2 class="section-title reveal">What I Bring</h2>
+      <div class="skills-wrapper">
+
+        <div class="skill-group reveal">
+          <h3>Technical</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">MS Suite</span>
+            <span class="skill-tag">Google Suite</span>
+            <span class="skill-tag">Canva</span>
+            <span class="skill-tag">Power BI</span>
+            <span class="skill-tag">Market Research</span>
+            <span class="skill-tag">Data Interpretation</span>
+            <span class="skill-tag">Video Editing</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal">
+          <h3>Soft Skills</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Structured Communication</span>
+            <span class="skill-tag">Problem Solving</span>
+            <span class="skill-tag">Cross-functional Collaboration</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── LEADERSHIP ── -->
+  <section id="leadership" class="section">
+    <div class="container">
+      <p class="section-label reveal">Leadership &amp; Extra-curriculars</p>
+      <h2 class="section-title reveal">Beyond the Classroom</h2>
+      <div class="leadership-list">
+
+        <div class="leadership-item reveal">
+          <span class="item-num">01</span>
+          <span class="item-title">Head of Dept – Business Events</span>
+          <span class="item-desc">Curia DBE · Led planning and execution of academic and industry events, coordinating teams and timelines.</span>
+        </div>
+
+        <div class="leadership-item reveal">
+          <span class="item-num">02</span>
+          <span class="item-title">Winner – Placement Trials</span>
+          <span class="item-desc">HR &amp; Consulting Track · Centre for Placements &amp; Melange – HR Club of CUSBMA.</span>
+        </div>
+
+        <div class="leadership-item reveal">
+          <span class="item-num">03</span>
+          <span class="item-title">Organising Committee Member</span>
+          <span class="item-desc">Gurukul Global School Leadership Conclave, 2022–2024.</span>
+        </div>
+
+        <div class="leadership-item reveal">
+          <span class="item-num">04</span>
+          <span class="item-title">Ranked 1st — Proscenium</span>
+          <span class="item-desc">Darpan Cultural Fest, Christ University.</span>
+        </div>
+
+        <div class="leadership-item reveal">
+          <span class="item-num">05</span>
+          <span class="item-title">Innowave 2025 — Organiser</span>
+          <span class="item-desc">Christ Incubation Centre · End-to-end execution of South India's largest student-led entrepreneurship summit with 1000+ participants.</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ── -->
+  <section id="contact">
+    <div class="container">
+      <span class="section-label">Contact</span>
+      <h2 class="contact-heading">Let's Connect.</h2>
+      <p class="contact-sub">Open to opportunities, collaborations, and interesting conversations.</p>
+      <div class="contact-buttons">
+        <a class="btn-primary" href="mailto:mailaadvik04@gmail.com">Email Me</a>
+        <a class="btn-secondary" href="tel:+917527872824">Call / WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    © 2026 Aadvik Arora &nbsp;·&nbsp; Bangalore, India
+  </footer>
+
+  <!-- Scroll-reveal script -->
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          entry.target.style.transitionDelay = (i % 5) * 0.1 + 's';
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => io.observe(el));
+  </script>
+
+</body>
+</html>
